@@ -2,7 +2,7 @@
 
 When does an automatic emergency braking (AEB) system avoid a crash, and when does it fail? This project simulates rear-end scenarios, tests a braking function on them automatically, and measures what real camera errors do to it.
 
-It is the follow-up to [monocular-adas-perception](https://github.com/iki9434s/monocular-adas-perception), which measured how well a single camera judges distance and time-to-collision (TTC). Those measured errors are replayed here.
+It is the follow-up to [monocular-adas-perception](https://github.com/smitsidapara/monocular-adas-perception), which measured how well a single camera judges distance and time-to-collision (TTC). Those measured errors are replayed here.
 
 ![Crash rate by speed for a perfect sensor, perfect distances through the filter, and real camera errors](docs/crash_rate.png)
 
@@ -124,3 +124,7 @@ On Ubuntu, use `.venv/bin/python` instead of `.\.venv\Scripts\python`.
 ## Credits
 
 The camera errors are derived from the [KITTI Vision Benchmark Suite](https://www.cvlibs.net/datasets/kitti/) (Geiger et al., 2013), CC BY-NC-SA 3.0.
+
+## License
+
+The code is under the [MIT License](LICENSE). Results derived from KITTI stay under the KITTI license above.
