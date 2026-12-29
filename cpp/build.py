@@ -1,10 +1,11 @@
 """Build the C++ state machine as a Python module, next to this file.
 
-Uses g++ on Linux, and on Windows the compiler in the ziglang package, so that
-the Visual Studio Build Tools are not needed.
+Uses g++ on Linux if there is one. Otherwise, and on Windows, it uses the compiler in
+the ziglang package, so nothing has to be installed on the system.
 
 python cpp/build.py
 """
+import shutil
 import subprocess
 import sys
 import sysconfig
@@ -20,6 +21,7 @@ if sys.platform == "win32":
     libs = Path(sys.base_prefix) / "libs" / f"python{sys.version_info.major}{sys.version_info.minor}.lib"
     command = [sys.executable, "-m", "ziglang", "c++", "-target", "x86_64-windows-gnu", *command, str(libs)]
 else:
-    command = ["g++", "-fPIC", "-fvisibility=hidden", *command]
+    compiler = ["g++"] if shutil.which("g++") else [sys.executable, "-m", "ziglang", "c++"]
+    command = [*compiler, "-fPIC", "-fvisibility=hidden", *command]
 subprocess.run(command, check=True)
 print(f"Built {target}")

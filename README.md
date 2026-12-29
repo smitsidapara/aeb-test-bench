@@ -98,11 +98,12 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pytest
 ```
 
-Ubuntu:
+Ubuntu, without sudo ([uv](https://docs.astral.sh/uv/) installs Python 3.12 in the home folder):
 
 ```bash
-sudo apt install python3-venv python3-dev g++
-python3 -m venv .venv
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source ~/.local/bin/env
+uv venv --python 3.12 --seed .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python cpp/build.py                # optional: C++ state machine
 .venv/bin/python -m pytest

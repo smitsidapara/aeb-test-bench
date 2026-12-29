@@ -3,4 +3,4 @@ pandas
 matplotlib
 pytest
 pybind11
-ziglang; sys_platform == "win32"
+ziglang
