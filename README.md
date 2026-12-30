@@ -1,5 +1,7 @@
 # AEB Test Bench
 
+[![tests](https://github.com/smitsidapara/aeb-test-bench/actions/workflows/tests.yml/badge.svg)](https://github.com/smitsidapara/aeb-test-bench/actions/workflows/tests.yml)
+
 When does an automatic emergency braking (AEB) system avoid a crash, and when does it fail? This project simulates rear-end scenarios, tests a braking function on them automatically, and measures what real camera errors do to it.
 
 It is the follow-up to [monocular-adas-perception](https://github.com/smitsidapara/monocular-adas-perception), which measured how well a single camera judges distance and time-to-collision (TTC). Those measured errors are replayed here.
@@ -120,6 +122,12 @@ On Ubuntu, use `.venv/bin/python` instead of `.\.venv\Scripts\python`.
 ```
 
 `run_camera.py` needs `outputs/tracks_*.csv` from Project 1 in `data/`. The tests and the other scripts run without it. The tests, including checks that the system has not become worse, are set up to run on every push.
+
+## Related projects
+
+- [lidar-object-detection](https://github.com/smitsidapara/lidar-object-detection): finds objects in LiDAR scans with C++17 and ROS 2
+- [monocular-adas-perception](https://github.com/smitsidapara/monocular-adas-perception): distance and time-to-collision from a single camera
+- [drive-video-search](https://github.com/smitsidapara/drive-video-search): finds moments in driving video by text, distance and time-to-collision
 
 ## Credits
 
